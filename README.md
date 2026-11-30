@@ -92,14 +92,14 @@ The resulting `virtualproperty-hostinger.zip` is what gets uploaded to Hostinger
 
 ## Automatic deploy (GitHub Actions)
 
-Every push to `main` (for example, merging a pull request) builds the site and uploads it to Hostinger over FTPS: see `.github/workflows/deploy-hostinger.yml`. It adds `.htaccess`, then checks that the homepage, `llms.txt` and the 410 rules are live.
+Every push to `main` (for example, merging a pull request) builds the site and uploads it to Hostinger over SFTP: see `.github/workflows/deploy-hostinger.yml`. It adds `.htaccess`, then checks that the homepage, `llms.txt` and the 410 rules are live. The connection is encrypted and the server's SSH host key is pinned.
 
 One-time setup in GitHub → Settings → Secrets and variables → Actions:
 
-- Secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (hPanel → Files → FTP Accounts)
-- Variable (optional): `FTP_SERVER_DIR`, default `public_html/`. Set it to `./` if the FTP account opens directly inside `public_html`.
+- Secrets: `SSH_HOST`, `SSH_USERNAME`, `SSH_PASSWORD` (hPanel → Advanced → SSH Access), and `SSH_KNOWN_HOSTS` (the output of `ssh-keyscan -p 65002 <SSH_HOST>`)
+- Variables (optional): `SSH_PORT` (default `65002`), `SSH_SERVER_DIR` (default `domains/virtualproperty.my/public_html/`)
 
-The deploy never deletes folders it didn't upload, so `360tour/` is safe. The manual steps below are the fallback.
+The deploy never deletes files, so `360tour/` is safe. The manual steps below are the fallback.
 
 ---
 

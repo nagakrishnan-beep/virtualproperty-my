@@ -1,12 +1,20 @@
 # Build the React site and publish it to Hostinger on every push to main.
 #
-# One-time setup (GitHub → Settings → Secrets and variables → Actions):
-#   Secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   (hPanel → Files → FTP Accounts)
-#   Variable:  FTP_SERVER_DIR  (optional, default "public_html/").
-#              Use "./" if the FTP account already opens inside public_html.
+# Uploads over SFTP (SSH), with the server's host key pinned, so the
+# connection is encrypted and verified.
 #
-# The deploy only adds and overwrites files it manages. Folders it never
-# uploaded (e.g. public_html/360tour/) are left alone.
+# One-time setup (GitHub → Settings → Secrets and variables → Actions):
+#   Secrets:
+#     SSH_HOST         IP from hPanel → Advanced → SSH Access (e.g. 178.16.133.215)
+#     SSH_USERNAME     SSH username from the same page (e.g. u123456789)
+#     SSH_PASSWORD     SSH password from the same page
+#     SSH_KNOWN_HOSTS  output of:  ssh-keyscan -p 65002 <SSH_HOST>
+#   Variables (optional):
+#     SSH_PORT         default 65002 (Hostinger's SSH port)
+#     SSH_SERVER_DIR   default domains/virtualproperty.my/public_html/
+#
+# The deploy only uploads and overwrites. It never deletes files on the
+# server, so folders it did not upload (e.g. public_html/360tour/) stay.
 
 name: Deploy to Hostinger
 
@@ -65,70 +73,36 @@ jobs:
           test -f build/llms.txt
           ! grep -qi "posthog" build/index.html
 
-      # lftp reports clear errors (unreachable host vs bad login vs TLS).
-      # It uses TLS when the server offers it, with normal certificate checks.
+      # lftp over SFTP: encrypted, host key checked against SSH_KNOWN_HOSTS.
       # mirror -R only uploads and overwrites; it never deletes server files.
-      - name: Upload to Hostinger
+      - name: Upload to Hostinger (SFTP)
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
+          SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_PORT: ${{ vars.SSH_PORT || '65002' }}
+          SSH_SERVER_DIR: ${{ vars.SSH_SERVER_DIR || 'domains/virtualproperty.my/public_html/' }}
         run: |
+          for v in SSH_HOST SSH_USERNAME SSH_PASSWORD SSH_KNOWN_HOSTS; do
+            if [ -z "${!v}" ]; then echo "::error::The $v secret is missing."; exit 1; fi
+          done
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-          # Accept "ftp.example.com", "ftp://ftp.example.com" or "host:21".
-          host="${FTP_SERVER#ftp://}"; host="${host#ftps://}"
-          host="${host%%/*}"; host="${host%%:*}"
-          host="$(printf '%s' "$host" | tr -d '[:space:]')"
-          if [ -z "$host" ]; then
-            echo "::error::The FTP_SERVER secret is empty."; exit 1
-          fi
-          if ! timeout 15 bash -c "</dev/tcp/$host/21" 2>/dev/null; then
-            echo "::error::Cannot reach port 21 on the FTP host. Set FTP_SERVER to the host shown in hPanel → FTP Accounts (for example ftp.virtualproperty.my)."
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts && chmod 600 ~/.ssh/known_hosts
+          if ! timeout 15 bash -c "</dev/tcp/$SSH_HOST/$SSH_PORT" 2>/dev/null; then
+            echo "::error::Cannot reach SSH port $SSH_PORT on SSH_HOST. Check that SSH Access is enabled in hPanel."
             exit 1
           fi
-          echo "FTP host reachable on port 21."
-          # Hostinger's FTP certificate is issued to a server hostname
-          # (e.g. *.hstgr.io), not the IP. If FTP_SERVER is an IP, find a
-          # hostname that the certificate covers and that resolves back to
-          # the same IP, and connect with it, so TLS verification still passes.
-          if [[ "$host" =~ ^[0-9.]+$ ]]; then
-            ip="$host"
-            cert="$(echo | timeout 20 openssl s_client -starttls ftp -connect "$ip:21" 2>/dev/null | openssl x509 -noout -subject -ext subjectAltName 2>/dev/null || true)"
-            echo "Certificate names:"; echo "$cert"
-            patterns="$(echo "$cert" | grep -oE '(DNS:|CN ?= ?)[*A-Za-z0-9.-]+' | sed -E 's/^(DNS:|CN ?= ?)//' | sort -u)"
-            # Candidates: exact names on the certificate, plus the IP's reverse DNS name.
-            ptr="$(dig +short -x "$ip" 2>/dev/null | sed 's/\.$//' || true)"
-            [ -z "$ptr" ] && ptr="$(getent hosts "$ip" | awk '{print $2}' || true)"
-            echo "Reverse DNS for the FTP IP: ${ptr:-none}"
-            covered() {  # does a certificate name (exact or one-level wildcard) cover $1?
-              for p in $patterns; do
-                [ "$p" = "$1" ] && return 0
-                if [[ "$p" == \*.* ]]; then
-                  suffix="${p#\*}"; rest="${1%$suffix}"
-                  [[ "$1" == *"$suffix" && -n "$rest" && "$rest" != *.* ]] && return 0
-                fi
-              done
-              return 1
-            }
-            for name in $ptr $(echo "$patterns" | grep -v '^\*'); do
-              if covered "$name" && getent ahostsv4 "$name" | awk '{print $1}' | grep -qx "$ip"; then
-                echo "Using hostname $name (on the certificate and resolves to $ip)."
-                host="$name"; break
-              fi
-            done
-            if [ "$host" = "$ip" ]; then
-              echo "::error::No hostname matches the FTP certificate (${patterns//$'\n'/, }). In hPanel → FTP Accounts, look for an FTP hostname ending in .hstgr.io and put it in FTP_SERVER."
-              exit 1
-            fi
-          fi
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$host" -e "
-            set ftp:ssl-allow yes;
+          echo "SSH host reachable on port $SSH_PORT."
+          lftp -u "$SSH_USERNAME","$SSH_PASSWORD" "sftp://$SSH_HOST:$SSH_PORT" -e "
+            set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts';
             set net:timeout 30; set net:max-retries 2;
+            cd $SSH_SERVER_DIR;
             pwd;
-            mirror -R --parallel=4 --verbose=1 build/ $FTP_SERVER_DIR;
+            mirror -R --parallel=4 --verbose=1 build/ ./;
             bye" || {
-            echo "::error::FTP login or upload failed. Check FTP_USERNAME and FTP_PASSWORD. If the log mentions a certificate, set FTP_SERVER to the hostname rather than the IP. If files went to the wrong place, check FTP_SERVER_DIR."
+            echo "::error::SFTP upload failed. A host key error means SSH_KNOWN_HOSTS doesn't match the server; a login error means SSH_USERNAME or SSH_PASSWORD; a 'cd' error means SSH_SERVER_DIR."
             exit 1
           }
 
