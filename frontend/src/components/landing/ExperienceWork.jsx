@@ -28,7 +28,7 @@ const PROJECTS = [
     category: "Commercial",
     project: "Malaysia Agro Exposition Park Serdang",
     owner: "Powered by MARDI Corporation",
-    desc: "A large-scale commercial site (MAEPS), captured as an immersive 360° tour with aerial views so stakeholders can walk the grounds remotely.",
+    desc: "Malaysia's largest event and exhibition venue (MAEPS), a commercial site captured as an immersive 360° tour with aerial views so stakeholders can walk the grounds remotely.",
     caps: ["360° Virtual Tour", "Aerial 360°", "Interactive Tour"],
     img: "/experiences/maeps-serdang.jpg",
   },
