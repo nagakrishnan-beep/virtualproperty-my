@@ -1,6 +1,6 @@
 # VirtualProperty.my
 
-Premium one-page marketing site for **VirtualProperty.my** — a Malaysian spatial-technology / proptech brand powered by **Novo Reperio Sdn Bhd**. Digital twins, 360° virtual tours, Matterport 3D scanning, LiDAR capture, 3D rendering and immersive experiences for property, developers, hospitality and commercial spaces.
+Premium one-page marketing site for **VirtualProperty.my** — a Malaysian spatial-technology / proptech brand powered by **Novo Reperio Sdn Bhd**. Digital twins, 360° virtual tours, Matterport 3D scanning, LiDAR capture, 3D rendering and immersive experiences for property developers, real estate agents, commercial landlords, REITs and facilities teams.
 
 **Live site:** https://virtualproperty.my
 
@@ -90,10 +90,23 @@ The resulting `virtualproperty-hostinger.zip` is what gets uploaded to Hostinger
 
 ---
 
+## Automatic deploy (GitHub Actions)
+
+Every push to `main` (for example, merging a pull request) builds the site and uploads it to Hostinger over FTPS: see `.github/workflows/deploy-hostinger.yml`. It adds `.htaccess`, then checks that the homepage, `llms.txt` and the 410 rules are live.
+
+One-time setup in GitHub → Settings → Secrets and variables → Actions:
+
+- Secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (hPanel → Files → FTP Accounts)
+- Variable (optional): `FTP_SERVER_DIR`, default `public_html/`. Set it to `./` if the FTP account opens directly inside `public_html`.
+
+The deploy never deletes folders it didn't upload, so `360tour/` is safe. The manual steps below are the fallback.
+
+---
+
 ## Deploy to Hostinger
 
 1. Log in to Hostinger → **Files** → **File Manager** → open `public_html/`
-2. **Delete the previous contents** of `public_html/` (or move to a backup folder)
+2. **Delete the previous site files** in `public_html/` (or move them to a backup folder). **Keep `360tour/`** and any other folders not in the zip: they hold tours the site links to (e.g. `/360tour/royallexis/`)
 3. **Upload** `virtualproperty-hostinger.zip`
 4. Right-click the zip → **Extract**
 5. ⚠️ **Critical**: after extracting, check that `.htaccess` is present in `public_html/`. Hostinger's default extract sometimes **skips dotfiles**. If missing, either:

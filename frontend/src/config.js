@@ -43,8 +43,8 @@ export const SOCIAL = {
 // Live project experience links (open in a new tab from "Explore Experience").
 export const PROJECT_LINKS = {
   property: "https://my.treedis.com/tour/pavonia-worldwide",
-  hospitality: "https://virtualproperty.my/360tour/royallexis/",
-  venues: "https://novoreperio.com/360tour/maeps/",
+  residential: "https://virtualproperty.my/360tour/royallexis/",
+  commercial: "https://novoreperio.com/360tour/maeps/",
   developments: "https://novoreperio.com/360tour/peel-lane/",
 };
 

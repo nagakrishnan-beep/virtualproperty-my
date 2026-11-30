@@ -14,7 +14,7 @@ const FAQS = [
   },
   {
     q: "What is Matterport?",
-    a: "Matterport is a 3D capture platform that scans a physical space and turns it into a photorealistic, measurable Digital Twin, widely used for property, hospitality and commercial virtual tours.",
+    a: "Matterport is a 3D capture platform that scans a physical space and turns it into a photorealistic, measurable Digital Twin, widely used for residential and commercial property virtual tours.",
   },
   {
     q: "What is Matterport 3D scanning?",
@@ -42,7 +42,7 @@ const FAQS = [
   },
   {
     q: "What industries can use Digital Twin technology?",
-    a: "Property developers, real estate, hospitality, event venues, tourism and commercial spaces all use Digital Twins and virtual tours to showcase, market and operate physical spaces.",
+    a: "Property developers, real estate agents, sales galleries, commercial landlords, REITs and facilities teams use Digital Twins and virtual tours to market, lease and manage property.",
   },
 ];
 
