@@ -88,18 +88,39 @@ jobs:
             exit 1
           fi
           echo "FTP host reachable on port 21."
-          # Hostinger's FTP certificate is issued to a server hostname, not
-          # the IP. If FTP_SERVER is an IP, read the hostname from the
-          # certificate and connect with it, so TLS verification still passes.
+          # Hostinger's FTP certificate is issued to a server hostname
+          # (e.g. *.hstgr.io), not the IP. If FTP_SERVER is an IP, find a
+          # hostname that the certificate covers and that resolves back to
+          # the same IP, and connect with it, so TLS verification still passes.
           if [[ "$host" =~ ^[0-9.]+$ ]]; then
-            cert="$(echo | timeout 20 openssl s_client -starttls ftp -connect "$host:21" 2>/dev/null | openssl x509 -noout -subject -ext subjectAltName 2>/dev/null || true)"
+            ip="$host"
+            cert="$(echo | timeout 20 openssl s_client -starttls ftp -connect "$ip:21" 2>/dev/null | openssl x509 -noout -subject -ext subjectAltName 2>/dev/null || true)"
             echo "Certificate names:"; echo "$cert"
-            for name in $(echo "$cert" | grep -oE '(DNS:|CN ?= ?)[A-Za-z0-9.-]+' | sed -E 's/^(DNS:|CN ?= ?)//' | grep -v '^\*' | sort -u); do
-              if getent ahostsv4 "$name" | awk '{print $1}' | grep -qx "$host"; then
-                echo "Using certificate hostname $name (resolves to the same IP)."
+            patterns="$(echo "$cert" | grep -oE '(DNS:|CN ?= ?)[*A-Za-z0-9.-]+' | sed -E 's/^(DNS:|CN ?= ?)//' | sort -u)"
+            # Candidates: exact names on the certificate, plus the IP's reverse DNS name.
+            ptr="$(dig +short -x "$ip" 2>/dev/null | sed 's/\.$//' || true)"
+            [ -z "$ptr" ] && ptr="$(getent hosts "$ip" | awk '{print $2}' || true)"
+            echo "Reverse DNS for the FTP IP: ${ptr:-none}"
+            covered() {  # does a certificate name (exact or one-level wildcard) cover $1?
+              for p in $patterns; do
+                [ "$p" = "$1" ] && return 0
+                if [[ "$p" == \*.* ]]; then
+                  suffix="${p#\*}"; rest="${1%$suffix}"
+                  [[ "$1" == *"$suffix" && -n "$rest" && "$rest" != *.* ]] && return 0
+                fi
+              done
+              return 1
+            }
+            for name in $ptr $(echo "$patterns" | grep -v '^\*'); do
+              if covered "$name" && getent ahostsv4 "$name" | awk '{print $1}' | grep -qx "$ip"; then
+                echo "Using hostname $name (on the certificate and resolves to $ip)."
                 host="$name"; break
               fi
             done
+            if [ "$host" = "$ip" ]; then
+              echo "::error::No hostname matches the FTP certificate (${patterns//$'\n'/, }). In hPanel → FTP Accounts, look for an FTP hostname ending in .hstgr.io and put it in FTP_SERVER."
+              exit 1
+            fi
           fi
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$host" -e "
             set ftp:ssl-allow yes;
