@@ -39,7 +39,7 @@
     "Hero": "Full-screen 100vh. Dark theme. Kinetic typography. Subtle point cloud background with #020203 vignette.",
     "The_Transformation": "Scroll-driven visual. Sticky container. 5 stages (Physical Space -> Capture -> Digital Twin -> Immersive -> Marketing -> Conversion). Background changes state.",
     "Capabilities": "Light theme. Interactive pattern (e.g., sticky side tabs or vertical accordion). NOT a 4-col card grid. When one is active, visual shifts.",
-    "Project_Showcase": "Light theme. Asymmetrical bento grid or horizontal scroll. Project categories: Property, Hospitality, Venues, Developments.",
+    "Project_Showcase": "Light theme. Asymmetrical bento grid or horizontal scroll. Project categories: Property, Residential, Commercial, Developments.",
     "Who_We_Help": "Dark theme. 6 interactive segments. Hovering one segment reveals use cases and dims others.",
     "Conversion_Funnel": "Multi-step interactive qualification flow. App-like step-by-step UI, progress bar using brand gradient.",
     "Credibility_Band": "Dark theme. Slow editorial marquee (react-fast-marquee) with \"POWERED BY NOVO REPERIO\".",

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Building, Home, Hotel, CalendarRange, Palmtree, Store } from "lucide-react";
+import { Building, Home, Presentation, Store, Landmark, Wrench } from "lucide-react";
 import { Reveal, EASE } from "../../lib/motion";
 
 const SEGMENTS = [
@@ -15,24 +15,24 @@ const SEGMENTS = [
     value: "Show properties remotely, qualify interest and create richer buyer experiences.",
   },
   {
-    label: "Hospitality",
-    icon: Hotel,
-    value: "Let guests experience rooms, facilities and destinations before booking.",
-  },
-  {
-    label: "Event Venues",
-    icon: CalendarRange,
-    value: "Help planners understand the space before they schedule a site visit.",
-  },
-  {
-    label: "Tourism",
-    icon: Palmtree,
-    value: "Turn destinations into immersive digital experiences.",
+    label: "Sales Galleries",
+    icon: Presentation,
+    value: "Put the show unit in front of buyers who can't visit the gallery, including overseas buyers.",
   },
   {
     label: "Commercial Spaces",
     icon: Store,
-    value: "Digitise physical environments for marketing, leasing and operational visibility.",
+    value: "Market offices, retail and industrial space for sale and lease with measurable 3D tours.",
+  },
+  {
+    label: "REITs & Asset Owners",
+    icon: Landmark,
+    value: "Keep an accurate digital record of every asset for leasing, due diligence and reporting.",
+  },
+  {
+    label: "Facilities & Strata",
+    icon: Wrench,
+    value: "Give facilities and strata teams a measurable Digital Twin for handover and maintenance.",
   },
 ];
 

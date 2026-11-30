@@ -10,9 +10,10 @@ import { track } from "../../lib/analytics";
 const SITE_TYPES = [
   "Property Developers",
   "Real Estate",
-  "Hospitality",
-  "Event Venues",
-  "Commercial",
+  "Sales Galleries",
+  "Commercial Spaces",
+  "REITs & Asset Owners",
+  "Facilities & Strata",
 ];
 
 export default function QuickQuote() {

@@ -1,6 +1,6 @@
 # VirtualProperty.my
 
-Premium one-page marketing site for **VirtualProperty.my** — a Malaysian spatial-technology / proptech brand powered by **Novo Reperio Sdn Bhd**. Digital twins, 360° virtual tours, Matterport 3D scanning, LiDAR capture, 3D rendering and immersive experiences for property, developers, hospitality and commercial spaces.
+Premium one-page marketing site for **VirtualProperty.my** — a Malaysian spatial-technology / proptech brand powered by **Novo Reperio Sdn Bhd**. Digital twins, 360° virtual tours, Matterport 3D scanning, LiDAR capture, 3D rendering and immersive experiences for property developers, real estate agents, commercial landlords, REITs and facilities teams.
 
 **Live site:** https://virtualproperty.my
 
