@@ -26,11 +26,10 @@ DirectoryIndex index.html
     # Article 3 legacy URL -> new technology-focused article
     RewriteRule ^characteristics-of-good-property-agent-in-malaysia/?$   https://virtualproperty.my/property-agent-technology/ [R=301,L]
 
-    # Removed property-portal / discontinued content -> homepage
-    RewriteRule ^camera-rental/?$                                              https://virtualproperty.my/ [R=301,L]
-    RewriteRule ^agents/?$                                                     https://virtualproperty.my/ [R=301,L]
-    RewriteRule ^for-sale/?$                                                   https://virtualproperty.my/ [R=301,L]
-    RewriteRule ^for-rent/?$                                                   https://virtualproperty.my/ [R=301,L]
+    # Removed property-portal / discontinued content -> 410 Gone.
+    # These had no equivalent page; redirecting them to the homepage reads
+    # as a soft 404 to Google, so tell crawlers they are gone for good.
+    RewriteRule ^(camera-rental|agents|for-sale|for-rent)(/.*)?$   - [G,NC]
 
     # --- Legacy WordPress lockdown (extra defense while old WP is removed) ---
     # Return 410 Gone so search engines drop these old paths, and block
@@ -41,6 +40,10 @@ DirectoryIndex index.html
     RewriteCond %{QUERY_STRING} (^|&)author=\d [NC]
     RewriteRule ^ - [G]
 </IfModule>
+
+# --- Plain-text files for AI agents (llms.txt, pricing.md) ---
+AddType text/markdown .md
+AddCharset UTF-8 .txt .md
 
 # --- Genuine 404 for anything that isn't a real file/page ---
 ErrorDocument 404 /404.html

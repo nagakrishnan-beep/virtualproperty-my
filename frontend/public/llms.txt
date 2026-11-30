@@ -1,0 +1,33 @@
+# VirtualProperty.my
+
+> VirtualProperty.my is the property marketing and spatial technology service of Novo Reperio Sdn Bhd, a Matterport Certified Service Partner based at Solaris Mont Kiara, Kuala Lumpur, Malaysia. It helps property developers, real estate agents, sales galleries, commercial landlords, REITs and facilities teams market, sell, lease and manage property with Digital Twins, 360° virtual tours, Matterport 3D scanning, LiDAR capture, 3D rendering (CGI), drone aerials and virtual staging.
+
+- Operator: Novo Reperio Sdn Bhd (Malaysia), 12+ years in spatial technology, 400+ projects delivered
+- Service area: Malaysia (Kuala Lumpur, Selangor and nationwide)
+- Sectors served: residential and commercial property only. Hospitality, event venues and tourism are served by novoreperio.com
+- Contact: WhatsApp +60 17-202 9996, or the quote form at https://virtualproperty.my/#start
+
+## Services
+
+- [Digital Twin and Matterport 3D scanning](https://virtualproperty.my/#what-we-do): measurable, photorealistic 3D models of completed properties and show units
+- [360° virtual tours](https://virtualproperty.my/#what-we-do): navigable panoramic walkthroughs, including aerial 360°
+- [3D rendering and CGI](https://virtualproperty.my/#what-we-do): photorealistic visuals and virtual show units for pre-launch projects
+- [Digital property marketing](https://virtualproperty.my/#what-we-do): tours and visuals packaged for listings, microsites, ads and sales galleries
+
+## Pricing
+
+- [Pricing summary](https://virtualproperty.my/pricing.md): published "from" prices
+
+## Guides
+
+- [Virtual site visits: 360° tours and Digital Twins for property](https://virtualproperty.my/virtual-site-visits/)
+- [The future of property marketing in Malaysia](https://virtualproperty.my/property-sales-technology-trends/)
+- [How property agents can use digital technology](https://virtualproperty.my/property-agent-technology/)
+- [All insights](https://virtualproperty.my/insights/)
+
+## Projects
+
+- Pavonia, Shah Alam, by Worldwide Holdings Berhad: 3D-rendered virtual show unit and 360° tour
+- Royal Lexis, by KL Metro Group: residential 360° virtual tour and Digital Twin
+- Malaysia Agro Exposition Park Serdang (MAEPS): large-site 360° tour with aerial views
+- Peel Lane: development 360° tour with CGI and aerial 360°
