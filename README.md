@@ -93,7 +93,7 @@ The resulting `virtualproperty-hostinger.zip` is what gets uploaded to Hostinger
 ## Deploy to Hostinger
 
 1. Log in to Hostinger → **Files** → **File Manager** → open `public_html/`
-2. **Delete the previous contents** of `public_html/` (or move to a backup folder)
+2. **Delete the previous site files** in `public_html/` (or move them to a backup folder). **Keep `360tour/`** and any other folders not in the zip: they hold tours the site links to (e.g. `/360tour/royallexis/`)
 3. **Upload** `virtualproperty-hostinger.zip`
 4. Right-click the zip → **Extract**
 5. ⚠️ **Critical**: after extracting, check that `.htaccess` is present in `public_html/`. Hostinger's default extract sometimes **skips dotfiles**. If missing, either:
