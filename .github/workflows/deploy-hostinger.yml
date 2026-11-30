@@ -32,7 +32,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       # Emergent's visual-editor package is only used inside Emergent's
       # preview; craco skips it when missing, so drop it for production.
@@ -65,15 +65,38 @@ jobs:
           test -f build/llms.txt
           ! grep -qi "posthog" build/index.html
 
+      # lftp reports clear errors (unreachable host vs bad login vs TLS).
+      # It uses TLS when the server offers it, with normal certificate checks.
+      # mirror -R only uploads and overwrites; it never deletes server files.
       - name: Upload to Hostinger
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./frontend/build/
-          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          # Accept "ftp.example.com", "ftp://ftp.example.com" or "host:21".
+          host="${FTP_SERVER#ftp://}"; host="${host#ftps://}"
+          host="${host%%/*}"; host="${host%%:*}"
+          host="$(printf '%s' "$host" | tr -d '[:space:]')"
+          if [ -z "$host" ]; then
+            echo "::error::The FTP_SERVER secret is empty."; exit 1
+          fi
+          if ! timeout 15 bash -c "</dev/tcp/$host/21" 2>/dev/null; then
+            echo "::error::Cannot reach port 21 on the FTP host. Set FTP_SERVER to the host shown in hPanel → FTP Accounts (for example ftp.virtualproperty.my)."
+            exit 1
+          fi
+          echo "FTP host reachable on port 21."
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$host" -e "
+            set ftp:ssl-allow yes;
+            set net:timeout 30; set net:max-retries 2;
+            pwd;
+            mirror -R --parallel=4 --verbose=1 build/ $FTP_SERVER_DIR;
+            bye" || {
+            echo "::error::FTP login or upload failed. Check FTP_USERNAME and FTP_PASSWORD. If the log mentions a certificate, set FTP_SERVER to the hostname rather than the IP. If files went to the wrong place, check FTP_SERVER_DIR."
+            exit 1
+          }
 
       - name: Check the live site
         working-directory: .
