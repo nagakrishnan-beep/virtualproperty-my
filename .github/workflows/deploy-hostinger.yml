@@ -1,0 +1,89 @@
+# Build the React site and publish it to Hostinger on every push to main.
+#
+# One-time setup (GitHub → Settings → Secrets and variables → Actions):
+#   Secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   (hPanel → Files → FTP Accounts)
+#   Variable:  FTP_SERVER_DIR  (optional, default "public_html/").
+#              Use "./" if the FTP account already opens inside public_html.
+#
+# The deploy only adds and overwrites files it manages. Folders it never
+# uploaded (e.g. public_html/360tour/) are left alone.
+
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Emergent's visual-editor package is only used inside Emergent's
+      # preview; craco skips it when missing, so drop it for production.
+      - name: Remove Emergent editor dependency
+        run: |
+          node -e "
+            const fs = require('fs');
+            const p = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            for (const k of ['dependencies', 'devDependencies']) {
+              if (p[k]) delete p[k]['@emergentbase/visual-edits'];
+            }
+            fs.writeFileSync('package.json', JSON.stringify(p, null, 2));
+          "
+
+      - name: Install
+        run: yarn install --ignore-engines --network-timeout 600000
+
+      - name: Build
+        run: yarn build
+        env:
+          CI: false
+          GENERATE_SOURCEMAP: false
+
+      # Create React App does not copy dotfiles into build/.
+      - name: Add .htaccess and check the build
+        run: |
+          cp public/.htaccess build/.htaccess
+          test -f build/index.html
+          test -f build/.htaccess
+          test -f build/llms.txt
+          ! grep -qi "posthog" build/index.html
+
+      - name: Upload to Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./frontend/build/
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+
+      - name: Check the live site
+        working-directory: .
+        run: |
+          sleep 20
+          code() { curl -s -o /dev/null -w "%{http_code}" "$1"; }
+          home=$(code https://virtualproperty.my/)
+          gone=$(code https://virtualproperty.my/for-sale/)
+          llms=$(code https://virtualproperty.my/llms.txt)
+          echo "home=$home for-sale=$gone llms.txt=$llms"
+          [ "$home" = "200" ] || { echo "Homepage is not 200"; exit 1; }
+          [ "$llms" = "200" ] || { echo "llms.txt is not live"; exit 1; }
+          [ "$gone" = "410" ] || { echo "::warning::/for-sale/ is $gone, not 410. Check that .htaccess is in public_html."; }
