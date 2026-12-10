@@ -31,6 +31,20 @@ DirectoryIndex index.html
     # as a soft 404 to Google, so tell crawlers they are gone for good.
     RewriteRule ^(camera-rental|agents|for-sale|for-rent)(/.*)?$   - [G,NC]
 
+    # Old WordPress marketplace sections (listings, agents, FAQ pages, tags,
+    # archives). Search Console still lists ~80 of these as 404s.
+    # Real folders on the server (360tour/, gamuda/, la-casa-lunas/,
+    # D_Halona/ and other tour folders) are NOT in this list.
+    RewriteRule ^(property-city|property-type|property-feature|property-status|properties|properties-search|compare-properties|agent|agency|faq|tag|category|search|login-register|dashboard|jobs|landing-page|event-space|new-launch|commercial-for-sale|residential-for-sale|garden-bay|the-minh|wp)(/.*)?$   - [G,NC]
+    RewriteRule ^page/[0-9]+/?$   - [G,NC]
+    # WordPress RSS feeds under any path, e.g. /virtual-site-visits/feed/
+    RewriteRule ^(.+/)?feed(/(rss2?|atom|rdf))?/?$   - [G,NC]
+
+    # Spam pages planted on the old WordPress site (e.g. /godbc/...,
+    # /bae-poop/...). Spam sites still link to them; 410 tells Google
+    # they are gone for good.
+    RewriteRule ^(godbc|97srzx|twm889l|mqfkgx0r|bae-poop|xEdfQaX)(/.*)?$   - [G,NC]
+
     # --- Legacy WordPress lockdown (extra defense while old WP is removed) ---
     # Return 410 Gone so search engines drop these old paths, and block
     # common WordPress attack/scan targets. This static site uses no WordPress.
