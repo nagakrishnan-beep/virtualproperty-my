@@ -98,7 +98,7 @@ export default function QuickQuote() {
                 Starting from
               </p>
               <p className="font-display text-base md:text-lg leading-snug">
-                Property Show Unit Virtual Tour —{" "}
+                Matterport Virtual Show Unit —{" "}
                 <span className="text-[#f4b14c]">from RM3,599</span>{" "}
                 <span className="text-white/60 font-sans-vp text-sm">
                   (incl. 1-year cloud hosting)

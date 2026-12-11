@@ -10,7 +10,7 @@
 ## Services
 
 - [All services](https://virtualproperty.my/services/): which service fits which project
-- [Virtual show unit](https://virtualproperty.my/services/virtual-show-unit/): a walkable 3D or 360° show unit, scanned or rendered before it's built; from RM3,599 including one year of hosting
+- [Virtual show unit](https://virtualproperty.my/services/virtual-show-unit/): a walkable 3D or 360° show unit, Matterport-scanned (from RM3,599 including one year of hosting) or rendered before it's built (quoted per project)
 - [Matterport virtual tours](https://virtualproperty.my/services/matterport-virtual-tour/): measurable 3D Digital Twins of show units, homes, offices and commercial space, by a Matterport Certified Service Partner
 - [360° virtual tours](https://virtualproperty.my/services/360-virtual-tour/): connected panoramic walkthroughs with drone aerial 360°
 - [3D rendering and CGI](https://virtualproperty.my/services/3d-rendering/): photoreal exterior and interior renders, walkthrough animation and virtual staging

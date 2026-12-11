@@ -58,7 +58,7 @@ LIVE_TOURS = [
 
 SERVICES = [
     ("virtual-show-unit", "Virtual Show Unit",
-     "A walkable 3D show unit buyers open on any phone, before or after the gallery is built. From RM3,599."),
+     "A walkable 3D show unit buyers open on any phone, before or after the gallery is built. Matterport show unit from RM3,599."),
     ("matterport-virtual-tour", "Matterport Virtual Tours",
      "Measurable Matterport Digital Twins of show units, completed units and commercial space, by a Certified Service Partner."),
     ("360-virtual-tour", "360° Virtual Tours",
@@ -77,7 +77,7 @@ PAGES = [
         "slug": "virtual-show-unit",
         "name": "Virtual Show Unit",
         "title": "Virtual Show Unit Malaysia, from RM3,599 | VirtualProperty.my",
-        "description": "Virtual show units for Malaysian developers: a walkable 3D show unit buyers open on any phone, scanned or rendered before it's built. From RM3,599 incl. hosting.",
+        "description": "Virtual show units for Malaysian developers: a walkable 3D show unit on any phone. Matterport-scanned from RM3,599 incl. hosting, or rendered before it's built.",
         "h1": "Virtual Show Unit for Property Developers in Malaysia",
         "eyebrow": "Services · Virtual Show Unit",
         "dek": "Let every buyer walk your show unit from their phone, including the ones who never make it to the sales gallery.",
@@ -85,8 +85,8 @@ PAGES = [
         "price": "3599",
         "image": "/experiences/pavonia-worldwide-holdings.jpg",
         "image_alt": "A 3D-rendered virtual show unit for the Pavonia development in Shah Alam",
-        "answer": "A <strong>virtual show unit</strong> is a walkable 3D or 360° version of your show unit that buyers open on any phone, tablet or laptop. VirtualProperty.my builds them for Malaysian developers in two ways: by scanning a finished show unit with Matterport, or by rendering it in 3D before it's built. Prices start from <strong>RM3,599</strong>, including one year of hosting.",
-        "facts": [("From RM3,599", "Show-unit tour package"), ("1 year", "Hosting included"), ("Any device", "Phone, tablet, laptop, VR"), ("Pre- or post-build", "Rendered or scanned")],
+        "answer": "A <strong>virtual show unit</strong> is a walkable 3D or 360° version of your show unit that buyers open on any phone, tablet or laptop. VirtualProperty.my builds them for Malaysian developers in two ways: by scanning a finished show unit with Matterport, or by rendering it in 3D before it's built. A Matterport-scanned show unit starts from <strong>RM3,599</strong>, including one year of hosting; rendered show units are quoted per project.",
+        "facts": [("From RM3,599", "Matterport show unit"), ("1 year", "Hosting included"), ("Any device", "Phone, tablet, laptop, VR"), ("Pre- or post-build", "Rendered or scanned")],
         "body": """
 <h2 id="who">Who it's for</h2>
 <ul>
@@ -110,7 +110,7 @@ PAGES = [
 <li>A walkable show unit on its own link, ready to share on WhatsApp, email and social media</li>
 <li>Embed code for your project website, microsite or property portal listing</li>
 <li>Highlight tags on key features, such as finishes, appliances and views</li>
-<li>One year of hosting in the RM3,599 package</li>
+<li>One year of hosting in the RM3,599 Matterport show unit package</li>
 </ul>
 
 <h2 id="how">How it works</h2>
@@ -122,12 +122,12 @@ PAGES = [
 </ol>
 
 <h2 id="price">Pricing</h2>
-<div class="price"><b>From RM3,599</b><p>Property show unit virtual tour, including one year of cloud hosting. Rendered show units and multi-unit projects are quoted per project.</p><a class="btn grad" href="/#start">Get a quote →</a></div>
+<div class="price"><b>From RM3,599</b><p>Matterport virtual show unit: a scanned show unit tour, including one year of cloud hosting. Rendered show units and multi-unit projects are quoted per project.</p><a class="btn grad" href="/#start">Get a quote →</a></div>
 """,
         "projects": ["pavonia", "royallexis"],
         "faq": [
             ("What is a virtual show unit?", "A virtual show unit is an interactive 3D or 360° version of a property show unit that buyers can walk through online, on a phone, tablet or laptop, without visiting the sales gallery."),
-            ("How much does a virtual show unit cost in Malaysia?", "VirtualProperty.my's property show unit virtual tour starts from RM3,599, including one year of hosting. Rendered show units and projects with several unit types are quoted per project."),
+            ("How much does a virtual show unit cost in Malaysia?", "A Matterport-scanned virtual show unit from VirtualProperty.my starts from RM3,599, including one year of hosting. Rendered show units and projects with several unit types are quoted per project."),
             ("Can you make a virtual show unit before the show unit is built?", "Yes. We render the unit in 3D from your architectural drawings, interior design and material choices, so buyers can walk it before the physical show unit exists."),
             ("Can buyers open it on WhatsApp?", "Yes. Each show unit has its own link that opens in the phone's browser, so sales teams can send it on WhatsApp, email or social media. No app is needed."),
             ("Does a virtual show unit replace the sales gallery?", "No. It brings more buyers to the sales gallery. Buyers who have already walked the unit online arrive informed, and remote and overseas buyers can still take part."),
@@ -142,7 +142,7 @@ PAGES = [
         "eyebrow": "Services · Matterport",
         "dek": "A measurable 3D Digital Twin of any property, captured by a Matterport Certified Service Partner based in Kuala Lumpur.",
         "service_type": "Matterport 3D virtual tour",
-        "price": None,
+        "price": "3599",
         "image": "/experiences/royal-lexis-kl-metro.jpg",
         "image_alt": "A residential interior captured as an explorable 3D virtual tour",
         "answer": "A <strong>Matterport virtual tour</strong> is a 3D Digital Twin of a real space: buyers and tenants walk through it, view it as a dollhouse or floor plan, and measure rooms. Novo Reperio, the company behind VirtualProperty.my, is a <strong>Matterport Certified Service Partner</strong> in Kuala Lumpur, scanning show units, completed homes, offices and commercial space across Malaysia.",
@@ -179,13 +179,13 @@ PAGES = [
 </ol>
 
 <h2 id="price">Pricing</h2>
-<div class="price"><b>Quoted per project</b><p>Price depends on floor area, number of units and hosting period. A single property show unit tour starts from RM3,599, including one year of hosting.</p><a class="btn grad" href="/#start">Get a quote →</a></div>
+<div class="price"><b>Show unit from RM3,599</b><p>A Matterport virtual show unit starts from RM3,599, including one year of hosting. Larger homes, multi-unit projects and commercial space are quoted by floor area, number of units and hosting period.</p><a class="btn grad" href="/#start">Get a quote →</a></div>
 """,
         "projects": ["royallexis", "pavonia"],
         "faq": [
             ("What is a Matterport virtual tour?", "A Matterport virtual tour is a 3D Digital Twin of a real space, captured with a Matterport camera. Viewers can walk through it, see it as a dollhouse or floor plan, and take measurements."),
             ("Is Novo Reperio a Matterport Certified Service Partner?", "Yes. Novo Reperio Sdn Bhd, the company behind VirtualProperty.my, is a Matterport Certified Service Partner based at Solaris Mont Kiara, Kuala Lumpur."),
-            ("How much does a Matterport tour cost in Malaysia?", "It is quoted per project, based on floor area, number of units and hosting period. A single property show unit tour starts from RM3,599, including one year of hosting."),
+            ("How much does a Matterport tour cost in Malaysia?", "A Matterport virtual show unit starts from RM3,599, including one year of hosting. Larger homes, multi-unit projects and commercial space are quoted by floor area, number of units and hosting period."),
             ("Can I measure rooms in a Matterport tour?", "Yes. Matterport tours include a measurement tool, so buyers, tenants and facilities teams can measure walls, openings and spaces inside the tour."),
             ("Do you scan outside Kuala Lumpur?", "Yes. We are based in Kuala Lumpur and scan properties across Malaysia. Travel is included in the quote."),
         ],
@@ -420,7 +420,7 @@ def service_page(p):
     }
     if p["price"]:
         service["offers"] = {"@type": "Offer", "priceCurrency": "MYR", "price": p["price"],
-                             "description": "Property show unit virtual tour, including one year of cloud hosting",
+                             "description": "Matterport virtual show unit (scanned show unit tour), including one year of cloud hosting",
                              "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "MYR", "minPrice": p["price"]}}
     jsonld = {"@context": "https://schema.org", "@graph": [
         service,
@@ -524,7 +524,7 @@ def hub_page():
                 <p class="eyebrow">Services</p>
                 <h1 class="title">Property Marketing Services in Malaysia</h1>
                 <p class="dek">Everything a developer, agent or landlord needs to show a property online: captured, created and launched by one team.</p>
-                <div class="answer">VirtualProperty.my helps Malaysian property developers, agents, sales galleries and commercial landlords sell and lease property online with <strong>virtual show units</strong>, <strong>Matterport virtual tours</strong>, <strong>360° virtual tours</strong> and <strong>3D rendering</strong>. Projects are scoped and quoted individually; the property show unit tour starts from RM3,599.</div>
+                <div class="answer">VirtualProperty.my helps Malaysian property developers, agents, sales galleries and commercial landlords sell and lease property online with <strong>virtual show units</strong>, <strong>Matterport virtual tours</strong>, <strong>360° virtual tours</strong> and <strong>3D rendering</strong>. Projects are scoped and quoted individually; a Matterport virtual show unit starts from RM3,599.</div>
             </article>
         </div>
         <div class="wide">
