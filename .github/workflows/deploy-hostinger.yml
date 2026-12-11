@@ -1,17 +1,13 @@
 # Build the site on every push to main and publish it to Hostinger.
 #
-# Job "build" always runs. It produces the artifact
-# "virtualproperty-hostinger": the complete contents of public_html
-# (including .htaccess), ready to upload by hand in Hostinger's File
-# Manager. See docs/RUNBOOK.md.
+# Job "build" always runs. It produces the upload-ready artifact
+# "virtualproperty-hostinger", including .htaccess.
 #
-# Job "deploy" uploads that build over SFTP, but only when the repository
-# variable AUTO_DEPLOY is "true". It needs these secrets (Settings →
-# Secrets and variables → Actions):
-#   SSH_HOST         IP from hPanel → Advanced → SSH Access
-#   SSH_USERNAME     SSH username from the same page
-#   SSH_PASSWORD     SSH password from the same page
-#   SSH_KNOWN_HOSTS  output of:  ssh-keyscan -p 65002 <SSH_HOST>
+# Job "deploy" uploads that build over SFTP when repository variable
+# AUTO_DEPLOY is "true". It needs these repository secrets:
+#   SSH_HOST, SSH_USERNAME, SSH_PASSWORD
+# The Hostinger ED25519 host key is fetched at run time and pinned against
+# the fingerprint shown in hPanel → Advanced → SSH Access.
 # Optional variables: SSH_PORT (default 65002),
 #   SSH_SERVER_DIR (default domains/virtualproperty.my/public_html/).
 #
@@ -99,24 +95,41 @@ jobs:
           name: virtualproperty-hostinger
           path: build
 
-      # lftp over SFTP: encrypted, host key checked against SSH_KNOWN_HOSTS.
+      # lftp over SFTP. Pin the hPanel ED25519 fingerprint before accepting
+      # the scanned host key. mirror -R uploads/overwrites and never deletes.
       # mirror -R only uploads and overwrites; it never deletes server files.
       - name: Upload to Hostinger (SFTP)
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
           SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
-          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_HOST_FINGERPRINT: "SHA256:WWKTZ8gnVvuj5b9f7C3wAkgqjYrV2n11TgI4OpvPJio"
           SSH_PORT: ${{ vars.SSH_PORT || '65002' }}
           SSH_SERVER_DIR: ${{ vars.SSH_SERVER_DIR || 'domains/virtualproperty.my/public_html/' }}
         run: |
-          for v in SSH_HOST SSH_USERNAME SSH_PASSWORD SSH_KNOWN_HOSTS; do
+          for v in SSH_HOST SSH_USERNAME SSH_PASSWORD SSH_HOST_FINGERPRINT;
             if [ -z "${!v}" ]; then echo "::error::The $v secret is missing."; exit 1; fi
           done
           test -f build/.htaccess || { echo "::error::Artifact has no .htaccess"; exit 1; }
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts && chmod 600 ~/.ssh/known_hosts
+          if ! timeout 15 bash -c "</dev/tcp/$SSH_HOST/$SSH_PORT" 2>/dev/null; then
+            echo "::error::Cannot reach SSH port $SSH_PORT on SSH_HOST. Check that SSH Access is enabled in hPanel."
+            exit 1
+          fi
+          hostkey_scan="$(ssh-keyscan -T 15 -p "$SSH_PORT" -t ed25519 "$SSH_HOST" 2>/dev/null || true)"
+          if [ -z "$hostkey_scan" ]; then
+            echo "::error::Could not retrieve the Hostinger ED25519 host key."
+            exit 1
+          fi
+          printf '%s\\n' "$hostkey_scan" | awk 'NF >= 3 { print $2, $3 }' > /tmp/hostinger-hostkey.pub
+          hostkey_fingerprint="$(ssh-keygen -lf /tmp/hostinger-hostkey.pub -E sha256 | awk 'NR == 1 { print $2 }')"
+          if [ "$hostkey_fingerprint" != "$SSH_HOST_FINGERPRINT" ]; then
+            echo "::error::Hostinger host key fingerprint did not match the fingerprint pinned from hPanel."
+            exit 1
+          fi
+          printf '%s\\n' "$hostkey_scan" > ~/.ssh/known_hosts && chmod 600 ~/.ssh/known_hosts
+          echo "SSH host reachable; ED25519 fingerprint verified against hPanel."
           if ! timeout 15 bash -c "</dev/tcp/$SSH_HOST/$SSH_PORT" 2>/dev/null; then
             echo "::error::Cannot reach SSH port $SSH_PORT on SSH_HOST. Check that SSH Access is enabled in hPanel."
             exit 1
@@ -129,7 +142,7 @@ jobs:
             pwd;
             mirror -R --parallel=4 --verbose=1 build/ ./;
             bye" || {
-            echo "::error::SFTP upload failed. A host key error means SSH_KNOWN_HOSTS doesn't match the server; a login error means SSH_USERNAME or SSH_PASSWORD; a 'cd' error means SSH_SERVER_DIR."
+            echo "::error::SFTP upload failed. Host-key fingerprint validation failed if keys differ from hPanel; login errors indicate SSH_USERNAME or SSH_PASSWORD."
             exit 1
           }
 
