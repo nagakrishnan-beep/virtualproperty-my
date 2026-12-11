@@ -97,7 +97,6 @@ jobs:
 
       # lftp over SFTP. Pin the hPanel ED25519 fingerprint before accepting
       # the scanned host key. mirror -R uploads/overwrites and never deletes.
-      # mirror -R only uploads and overwrites; it never deletes server files.
       - name: Upload to Hostinger (SFTP)
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
