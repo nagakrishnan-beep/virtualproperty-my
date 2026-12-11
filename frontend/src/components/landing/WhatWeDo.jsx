@@ -8,6 +8,8 @@ const CAPS = [
     n: "01",
     verb: "Capture",
     title: "Reality Capture",
+    link: "/services/matterport-virtual-tour/",
+    linkLabel: "Matterport virtual tours",
     icon: Camera,
     blurb:
       "We digitise physical spaces with millimetre fidelity using Matterport 3D, LiDAR and drone capture — the foundation of every digital twin.",
@@ -24,6 +26,8 @@ const CAPS = [
     n: "02",
     verb: "Create",
     title: "Digital Twin & 3D",
+    link: "/services/3d-rendering/",
+    linkLabel: "3D rendering & CGI",
     icon: Boxes,
     blurb:
       "Raw scans become intelligent, explorable Digital Twins — with 3D Rendering and CGI for spaces that don't exist yet.",
@@ -40,6 +44,8 @@ const CAPS = [
     n: "03",
     verb: "Experience",
     title: "Immersive Experiences",
+    link: "/services/360-virtual-tour/",
+    linkLabel: "360° virtual tours",
     icon: Compass,
     blurb:
       "We turn digital assets into interactive experiences people can walk through from anywhere.",
@@ -56,6 +62,8 @@ const CAPS = [
     n: "04",
     verb: "Convert",
     title: "Digital Marketing",
+    link: "/services/virtual-show-unit/",
+    linkLabel: "Virtual show units",
     icon: TrendingUp,
     blurb:
       "Experiences become campaigns that generate, qualify and convert real enquiries.",
@@ -170,6 +178,13 @@ export default function WhatWeDo() {
               );
             })}
             <span className="border-t border-black/10" />
+            <a
+              href="/services/"
+              data-testid="what-we-do-all-services"
+              className="mt-6 inline-flex items-center gap-2 font-mono-vp text-xs uppercase tracking-[0.18em] text-black/70 hover:text-black"
+            >
+              See all services <ArrowRight className="w-4 h-4" />
+            </a>
           </div>
 
           {/* Right: sticky visual panel (desktop) */}
@@ -219,6 +234,13 @@ export default function WhatWeDo() {
                         </motion.li>
                       ))}
                     </ul>
+                    <a
+                      href={cap.link}
+                      data-testid="what-we-do-service-link"
+                      className="mt-7 inline-flex items-center gap-2 text-sm text-white hover:text-[#f4b14c] transition-colors"
+                    >
+                      Explore {cap.linkLabel} <ArrowRight className="w-4 h-4" />
+                    </a>
                   </div>
                 </motion.div>
               </AnimatePresence>

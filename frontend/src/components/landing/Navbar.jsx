@@ -63,6 +63,13 @@ export default function Navbar({ onStart, scrollTo }) {
               </button>
             ))}
             <a
+              data-testid="nav-link-services"
+              href="/services/"
+              className="font-mono-vp text-[0.72rem] uppercase tracking-[0.18em] text-white/60 hover:text-white transition-colors duration-300"
+            >
+              Services
+            </a>
+            <a
               data-testid="nav-link-insights"
               href="/insights/"
               className="font-mono-vp text-[0.72rem] uppercase tracking-[0.18em] text-white/60 hover:text-white transition-colors duration-300"
@@ -113,6 +120,13 @@ export default function Navbar({ onStart, scrollTo }) {
                   {l.label}
                 </button>
               ))}
+              <a
+                data-testid="mobile-link-services"
+                href="/services/"
+                className="text-left font-display text-2xl text-white/90"
+              >
+                Services
+              </a>
               <a
                 data-testid="mobile-link-insights"
                 href="/insights/"

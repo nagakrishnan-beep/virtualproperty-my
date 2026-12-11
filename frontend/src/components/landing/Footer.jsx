@@ -43,6 +43,46 @@ export default function Footer({ scrollTo }) {
               ))}
               <li>
                 <a
+                  href="/services/"
+                  className="text-sm text-white/60 hover:text-white transition-colors duration-300"
+                >
+                  Services
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/services/virtual-show-unit/"
+                  className="text-sm text-white/60 hover:text-white transition-colors duration-300"
+                >
+                  Virtual Show Unit
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/services/matterport-virtual-tour/"
+                  className="text-sm text-white/60 hover:text-white transition-colors duration-300"
+                >
+                  Matterport Virtual Tours
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/services/360-virtual-tour/"
+                  className="text-sm text-white/60 hover:text-white transition-colors duration-300"
+                >
+                  360° Virtual Tours
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/services/3d-rendering/"
+                  className="text-sm text-white/60 hover:text-white transition-colors duration-300"
+                >
+                  3D Rendering
+                </a>
+              </li>
+              <li>
+                <a
                   href="/insights/"
                   data-testid="footer-link-insights"
                   className="text-sm text-white/60 hover:text-white transition-colors duration-300"
