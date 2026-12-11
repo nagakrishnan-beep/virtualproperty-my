@@ -1,0 +1,26 @@
+/* Service pages: extends insights.css */
+.answer { font-size: 1.08rem; line-height: 1.65; background: #fff; border: 1px solid var(--line); border-left: 4px solid #e27b29; border-radius: 12px; padding: 18px 20px; margin: 22px 0 8px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0 6px; }
+.facts div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.facts b { display: block; font-family: "Cabinet Grotesk", sans-serif; font-size: 1.15rem; }
+.facts span { font-size: 0.8rem; color: var(--muted); }
+.prose table { width: 100%; border-collapse: collapse; margin: 14px 0 22px; font-size: 0.92rem; background: #fff; border-radius: 12px; overflow: hidden; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.prose th { background: #efebe4; font-weight: 600; }
+.prose tr:last-child td { border-bottom: 0; }
+.steps { counter-reset: s; list-style: none; padding: 0; }
+.steps li { counter-increment: s; position: relative; padding-left: 44px; margin: 0 0 14px; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; font-family: "Azeret Mono", monospace; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
+.price { background: var(--ink); color: #fff; border-radius: 14px; padding: 20px 22px; margin: 18px 0 24px; }
+.price b { font-family: "Cabinet Grotesk", sans-serif; font-size: 1.6rem; }
+.price p { color: #d9d3ca; margin: 6px 0 14px; }
+.price a { color: #fff; }
+.svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0 28px; }
+.svc { display: block; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; text-decoration: none; color: var(--ink); transition: transform .15s, box-shadow .15s; }
+.svc:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+.svc h3 { margin: 0 0 6px; font-family: "Cabinet Grotesk", sans-serif; font-size: 1.15rem; }
+.svc p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.svc .go { display: inline-block; margin-top: 10px; font-size: 0.85rem; font-weight: 600; }
+.tours { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 20px; }
+.tours a { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 0.85rem; text-decoration: none; color: var(--ink); }
+.tours a:hover { border-color: var(--ink); }
