@@ -92,9 +92,8 @@ The resulting `virtualproperty-hostinger.zip` is what gets uploaded to Hostinger
 
 ## Build, publish and monitor
 
-- **Every push to `main`** builds the site in GitHub Actions ("Deploy to Hostinger"). The run's artifact **virtualproperty-hostinger** is the complete, upload-ready contents of `public_html`, including `.htaccess`.
-- **Publishing** is by hand for now: download the artifact and upload it in Hostinger's File Manager. Step-by-step instructions, written so an assistant such as ChatGPT can follow them: [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
-- **Automatic upload over SFTP** is built in but off. To turn it on: enable SSH in hPanel, add the secrets `SSH_HOST`, `SSH_USERNAME`, `SSH_PASSWORD` and `SSH_KNOWN_HOSTS` (output of `ssh-keyscan -p 65002 <SSH_HOST>`), then add the repository variable `AUTO_DEPLOY` = `true`.
+- **Every push to `main`** builds the site and publishes it to Hostinger automatically (GitHub Actions, "Deploy to Hostinger"). Job `build` saves the upload-ready site as artifact **virtualproperty-hostinger**; job `deploy` uploads it over SFTP, with the server's SSH key pinned, and runs the live checks. The upload is on while the repository variable `AUTO_DEPLOY` is `true`.
+- **If a deploy fails**, or to publish by hand as a fallback, follow [`docs/RUNBOOK.md`](docs/RUNBOOK.md). It's written so an assistant such as ChatGPT can follow it.
 - **"Monitor live site"** runs every day at 09:17 Malaysia time and checks key pages, the 410 rules, redirects and that the latest release is live (`scripts/check-live.sh`). A failed run emails the repository owner.
 
 ---
