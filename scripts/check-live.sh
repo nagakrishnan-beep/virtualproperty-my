@@ -48,11 +48,26 @@ expect "/wp-login.php"                       410 ".htaccess missing or outdated"
 # Unknown pages must be a real 404, not a soft 404
 expect "/monitor-check-does-not-exist/"      404 "custom 404 not working"
 
-# Redirects to the canonical address
+# Redirects to the canonical address. Hostinger may enforce HTTPS at the
+# edge before Apache .htaccess can remove www, so accept either a direct
+# canonical redirect or the two permanent redirects in that order.
 w=$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" --max-time 20 "http://www.virtualproperty.my/")
 case "$w" in
-  301\ https://virtualproperty.my/*) printf 'OK    %-40s %s\n' "http://www → https" "$w" ;;
-  *) echo "FAIL  http://www → https: got '$w'"; echo "::error::http://www.virtualproperty.my/ should 301 to https://virtualproperty.my/"; fail=1 ;;
+  301\ https://virtualproperty.my/*)
+    printf 'OK    %-40s %s\n' "http://www → https" "$w"
+    ;;
+  301\ https://www.virtualproperty.my/*)
+    www=$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" --max-time 20 "https://www.virtualproperty.my/")
+    case "$www" in
+      301\ https://virtualproperty.my/*) printf 'OK    %-40s %s → %s\n' "http://www → canonical" "$w" "$www" ;;
+      *) echo "FAIL  https://www → canonical: got '$www'"; echo "::error::https://www.virtualproperty.my/ should 301 to https://virtualproperty.my/"; fail=1 ;;
+    esac
+    ;;
+  *)
+    echo "FAIL  http://www → https: got '$w'"
+    echo "::error::http://www.virtualproperty.my/ should permanently redirect to https://virtualproperty.my/"
+    fail=1
+    ;;
 esac
 
 # The current release is live (homepage lists the property + commercial sectors)
