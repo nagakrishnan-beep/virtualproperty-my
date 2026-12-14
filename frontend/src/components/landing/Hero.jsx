@@ -6,17 +6,10 @@ import { track } from "../../lib/analytics";
 
 const HEAD_LINES = ["TURN PROPERTY", "INTO AN", "EXPERIENCE."];
 
-function MaskLine({ children, delay }) {
+function MaskLine({ children }) {
   return (
     <span className="mask-line">
-      <motion.span
-        className="block"
-        initial={{ y: "110%" }}
-        animate={{ y: "0%" }}
-        transition={{ duration: 1.1, ease: EASE, delay }}
-      >
-        {children}
-      </motion.span>
+      <span className="block">{children}</span>
     </span>
   );
 }
@@ -107,7 +100,7 @@ export default function Hero({ onExplore, onStart }) {
 
         <h1 className="font-display text-[15vw] sm:text-[12vw] md:text-[8.4vw] lg:text-[7.6rem] text-white max-w-[16ch]">
           {HEAD_LINES.map((line, i) => (
-            <MaskLine key={line} delay={0.45 + i * 0.14}>
+            <MaskLine key={line}>
               {i === 2 ? (
                 <span className="text-gradient">{line}</span>
               ) : (
