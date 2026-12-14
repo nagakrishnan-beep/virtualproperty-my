@@ -21,27 +21,39 @@ img { max-width: 100%; display: block; }
 a { color: #a3316a; text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible { outline: 2px solid #e27b29; outline-offset: 3px; }
 
-/* Top bar */
+/* Top bar — aligned with the landing page navigation */
 .topbar { position: sticky; top: 0; z-index: 50; background: rgba(2,2,3,0.85); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.1); }
 .topbar .brand, .topbar .brand b { color: #f5f4f1; }
-.topbar a.btn { background: #f5f4f1; color: #020203; }
-.topbar a.btn:hover { background: #f4b14c; }
-.tb-inner { max-width: 1100px; margin: 0 auto; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; }
-.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); }
+.tb-inner { position: relative; max-width: 1400px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .brand img { width: 26px; height: 26px; }
 .brand b { font-family: "Cabinet Grotesk", sans-serif; font-weight: 700; font-size: 0.95rem; }
-.tb-links { display: flex; align-items: center; gap: 20px; }
-.tb-links a { font-family: "Azeret Mono", monospace; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.7rem; color: rgba(245,244,241,0.6); text-decoration: none; }
+.tb-links { display: flex; align-items: center; justify-content: flex-end; gap: clamp(10px, 2vw, 28px); margin-left: auto; }
+.tb-links a { font-family: "Azeret Mono", monospace; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.7rem; color: rgba(245,244,241,0.6); text-decoration: none; white-space: nowrap; }
 .tb-links a:hover { color: #fff; }
 .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 11px 20px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease; white-space: nowrap; }
 .btn:hover { transform: translateY(-2px); }
-.btn.dark { background: #16130f; color: #f5f4f1; }
-.btn.dark:hover { background: #000; }
+.btn.dark, .topbar .btn.dark { background: #f5f4f1; color: #020203; }
+.btn.dark:hover, .topbar .btn.dark:hover { background: #f4b14c; }
 .btn.grad { background: var(--grad); color: #fff; }
 .btn.wa { background: #25d366; color: #052e16; }
 .btn.ghost { border: 1px solid rgba(255,255,255,0.3); color: #fff; }
 .btn.ghost:hover { border-color: #fff; }
-@media (max-width: 640px) { .tb-links a:not(.btn) { display: none; } }
+.tb-mobile { display: none; }
+.tb-mobile summary { list-style: none; cursor: pointer; width: 32px; height: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.tb-mobile summary::-webkit-details-marker { display: none; }
+.tb-mobile summary span { display: block; width: 21px; height: 2px; border-radius: 2px; background: #f5f4f1; transition: transform 0.2s ease, opacity 0.2s ease; }
+.tb-mobile[open] summary span:first-child { transform: translateY(7px) rotate(45deg); }
+.tb-mobile[open] summary span:nth-child(2) { opacity: 0; }
+.tb-mobile[open] summary span:last-child { transform: translateY(-7px) rotate(-45deg); }
+.tb-mobile-panel { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 24px; flex-direction: column; gap: 20px; background: rgba(2,2,3,0.96); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.1); }
+.tb-mobile[open] .tb-mobile-panel { display: flex; }
+.tb-mobile-panel a { color: rgba(255,255,255,0.92); text-decoration: none; font-family: "Cabinet Grotesk", sans-serif; font-size: 1.5rem; line-height: 1.2; }
+.tb-mobile-panel a.btn { align-self: stretch; justify-content: center; padding: 14px 20px; font-family: "Manrope", sans-serif; font-size: 0.92rem; }
+.tb-mobile-panel a.btn.grad { color: #fff; }
+@media (min-width: 768px) { .tb-inner { padding-left: 40px; padding-right: 40px; } }
+@media (max-width: 767px) { .tb-links { display: none; } .tb-mobile { display: block; } }
+@media (max-width: 639px) { .tb-cta { display: none; } }
 
 /* Layout */
 .container { max-width: 760px; margin: 0 auto; padding: 0 22px; }
