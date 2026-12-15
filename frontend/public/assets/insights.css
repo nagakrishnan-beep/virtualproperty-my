@@ -48,7 +48,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #e27b29; outline-offs
 .tb-mobile[open] summary span:first-child { transform: translateY(7px) rotate(45deg); }
 .tb-mobile[open] summary span:nth-child(2) { opacity: 0; }
 .tb-mobile[open] summary span:last-child { transform: translateY(-7px) rotate(-45deg); }
-.tb-mobile-panel { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 24px; flex-direction: column; gap: 20px; background: rgba(2,2,3,0.96); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.1); }
+.tb-mobile-panel { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 24px; flex-direction: column; gap: 20px; background: #020203; border-bottom: 1px solid rgba(255,255,255,0.1); }
 .tb-mobile[open] .tb-mobile-panel { display: flex; }
 .tb-mobile-panel a { color: rgba(255,255,255,0.92); text-decoration: none; font-family: "Cabinet Grotesk", sans-serif; font-size: 1.5rem; line-height: 1.2; }
 .tb-mobile-panel a.btn { align-self: stretch; justify-content: center; padding: 14px 20px; font-family: "Manrope", sans-serif; font-size: 0.92rem; }
