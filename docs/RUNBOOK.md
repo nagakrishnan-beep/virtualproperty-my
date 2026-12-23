@@ -1,10 +1,10 @@
 # VirtualProperty.my — Publish and Monitor Runbook
 
-Instructions for an assistant (for example ChatGPT with browsing or agent mode) or a person, to publish the latest release of https://virtualproperty.my and keep watch on it. Follow the steps in order. Stop and ask the site owner (Naga) whenever a step says **Ask first**.
+Instructions for an assistant (for example ChatGPT with browsing or agent mode) or a person, to keep watch on https://virtualproperty.my and step in when something breaks. Publishing is automatic: every change merged into `main` on GitHub is built and uploaded to Hostinger by GitHub Actions. Stop and ask the site owner (Naga) whenever a step says **Ask first**.
 
 ## Ground rules
 
-- **Never delete** anything in Hostinger's `public_html` except the files listed in Step 3. These folders hold live 3D tours the site links to and must stay: `360tour/`, `gamuda/`, `la-casa-lunas/`, `D_Halona/`, `acacia/`, `gamudamonarc-type-f-phase6/`, and any other folder that is not in the release zip.
+- **Never delete** anything in Hostinger's `public_html` except the files listed in Part A3, and only during a manual fallback. These folders hold live 3D tours the site links to and must stay: `360tour/`, `gamuda/`, `la-casa-lunas/`, `D_Halona/`, `acacia/`, `gamudamonarc-type-f-phase6/`, and any other folder that is not in the release zip.
 - **Never type or ask for passwords in a chat.** The owner signs in to GitHub, Hostinger and Google Search Console themselves.
 - **Never edit the site's files directly on Hostinger.** All changes go through GitHub (`main` branch) so the next release doesn't overwrite them.
 - If anything looks different from what this runbook describes, stop and report what you see.
@@ -16,31 +16,49 @@ Instructions for an assistant (for example ChatGPT with browsing or agent mode) 
 | Live site | https://virtualproperty.my |
 | Code | https://github.com/nagakrishnan-beep/virtualproperty-my (branch `main`) |
 | Hosting | Hostinger, website `virtualproperty.my`, folder `public_html` |
-| Build pipeline | GitHub Actions → "Deploy to Hostinger" (builds on every push to `main`) |
+| Publishing | Automatic. GitHub Actions → "Deploy to Hostinger" builds and uploads over SFTP on every push to `main` (job `deploy`, switched on by the repository variable `AUTO_DEPLOY` = `true`) |
 | Daily check | GitHub Actions → "Monitor live site" (09:17 Malaysia time) |
 | Search Console | https://search.google.com/search-console?resource_id=sc-domain:virtualproperty.my |
 | Out of scope | `studio.virtualproperty.my`, `pnb.virtualproperty.my`, `tours.virtualproperty.my` (separate sites) |
 
 ---
 
-## Part A — Publish the latest release
+## Part A — Publishing
 
-### Step 1. Get the release files from GitHub
+### A1. How a release goes live (no action needed)
 
-1. Open https://github.com/nagakrishnan-beep/virtualproperty-my/actions/workflows/deploy-hostinger.yml
-2. Click the newest run with a **green tick** on branch `main`. If the newest run is red, stop and report its error.
-3. Scroll to **Artifacts** at the bottom of the run page and download **virtualproperty-hostinger**. It downloads as `virtualproperty-hostinger.zip`.
-4. Check the zip (unzip it on the computer, or list its contents). It must contain, at the top level:
-   - `index.html`, `404.html`, `.htaccess`, `llms.txt`, `pricing.md`, `robots.txt`, `sitemap.xml`
-   - folders `static/`, `insights/`, `virtual-site-visits/`, `property-sales-technology-trends/`, `property-agent-technology/`, `contact/`, `privacy-policy/`, `terms-conditions/`
-   - If `.htaccess` is missing, stop: the release is incomplete.
+1. A change is merged into `main` (by the owner, or a pull request the owner approves).
+2. GitHub Actions runs **Deploy to Hostinger**: job `build` builds the site, job `deploy` uploads it to `public_html` over SFTP and then runs the live checks (`scripts/check-live.sh`).
+3. A green tick on both jobs means the release is live and checked. Nothing else to do except Step A4.
 
-### Step 2. Back up the current site (Ask first if unsure)
+### A2. If a deploy run is red
+
+Open https://github.com/nagakrishnan-beep/virtualproperty-my/actions/workflows/deploy-hostinger.yml, click the red run, and find the failed step.
+
+| Failed step | Likely cause | What to do |
+|---|---|---|
+| `build` → Install or Build | Code or dependency error | Report the error lines to the owner. Don't upload anything |
+| `deploy` → Upload to Hostinger (SFTP), "Cannot reach SSH port" | SSH Access switched off in hPanel, or Hostinger outage | **Ask first**, then the owner checks hPanel → Advanced → SSH Access |
+| `deploy` → "fingerprint did not match" | Hostinger changed the server's SSH key, or a connection problem | **Ask first.** Don't change the pinned fingerprint without the owner comparing it with hPanel → SSH Access |
+| `deploy` → login error | SSH password changed in hPanel | Owner updates the `SSH_PASSWORD` secret in GitHub, then re-runs the job |
+| `deploy` → Check the live site | Upload worked but a check failed | Copy the `FAIL` lines and use the table in Part B1 |
+
+To retry after a fix: open the run → **Re-run jobs** → **Re-run failed jobs**.
+
+If the deploy can't be fixed the same day and a release must go out, use A3.
+
+### A3. Manual fallback: upload by hand (Ask first)
+
+Only when automatic deploys are broken.
+
+1. On the latest **green** `build` run, scroll to **Artifacts** and download **virtualproperty-hostinger** (`virtualproperty-hostinger.zip`). It must contain `.htaccess`, `index.html`, `llms.txt` and `pricing.md` at the top level; if `.htaccess` is missing, stop.
+
+**A3.1 Back up** (Ask first if unsure)
 
 1. In Hostinger hPanel → **Websites** → `virtualproperty.my` → **Files → File Manager**, open `public_html`.
-2. Select the files and folders listed in Step 3 and use **Compress** to make `backup-YYYY-MM-DD.zip` inside `public_html`, or download them.
+2. Select the files and folders listed in A3.2 and use **Compress** to make `backup-YYYY-MM-DD.zip` inside `public_html`, or download them.
 
-### Step 3. Replace the release files
+**A3.2 Replace the release files**
 
 1. In `public_html`, delete **only** the files and folders whose names also appear at the top level of the release zip, except `.htaccess` (it gets overwritten in the next step). Today that list is:
    `index.html`, `404.html`, `asset-manifest.json`, `manifest.json`, `robots.txt`, `sitemap.xml`, `llms.txt`, `pricing.md`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `og-image.jpg`, `vp-icon-64.png`, `vp-icon.png`, `vp-logo-2026.png`, `vp-logo.png`, and the folders `static/`, `assets/`, `experiences/`, `insights/`, `virtual-site-visits/`, `property-sales-technology-trends/`, `property-agent-technology/`, `contact/`, `privacy-policy/`, `terms-conditions/`.
@@ -49,34 +67,22 @@ Instructions for an assistant (for example ChatGPT with browsing or agent mode) 
 3. Delete `virtualproperty-hostinger.zip` from `public_html` after extracting.
 4. **Check `.htaccess` landed.** Hostinger sometimes skips dot-files when extracting. In File Manager, turn on "Show hidden files" and open `public_html/.htaccess`. It must contain the line `RewriteRule ^(godbc|97srzx|twm889l|mqfkgx0r|bae-poop|xEdfQaX)`. If it's missing or old, open `.htaccess` from the downloaded zip in a text editor, copy its contents, and paste them into `public_html/.htaccess` in File Manager.
 
-### Step 4. Verify the release is live
 
-Run the daily check by hand: GitHub → Actions → **Monitor live site** → **Run workflow** → `main` → **Run workflow**. Wait about 1 minute. All lines must say `OK`.
+### A4. After a release: verify and tell Google
 
-If you can't use GitHub Actions, check these in a browser (private window):
+1. The deploy's own check already ran. To re-check any time: Actions → **Monitor live site** → **Run workflow** → `main`. All lines must say `OK`.
+2. If you can't use GitHub Actions, check in a private browser window:
 
 | URL | Expected |
 |---|---|
-| https://virtualproperty.my/ | Loads. "Who We Help" lists Sales Galleries, REITs & Asset Owners, Facilities & Strata. No Hospitality, Event Venues or Tourism |
+| https://virtualproperty.my/ | Loads, and shows the latest copy |
 | https://virtualproperty.my/llms.txt | Text file starting `# VirtualProperty.my` |
-| https://virtualproperty.my/pricing.md | Text file starting `# Pricing — VirtualProperty.my` |
 | https://virtualproperty.my/property-city/selangor/ | "Gone" / error 410 |
 | https://virtualproperty.my/360tour/royallexis/ | The Royal Lexis tour loads |
 | https://virtualproperty.my/some-random-page/ | The site's own 404 page |
 
-If the tour page fails, a tour folder was deleted: restore it from the backup in Step 2 immediately.
-
-### Step 5. Tell Google
-
-In Search Console (owner signs in):
-
-1. **URL Inspection** (top search bar) → `https://virtualproperty.my/` → **Request indexing**.
-2. **Sitemaps** → confirm `https://virtualproperty.my/sitemap.xml` is listed; if not, add it and **Submit**.
-3. **Indexing → Pages** → click **Not found (404)** → **Validate fix**. Do the same for **Soft 404** and **Server error (5xx)** if they relate to `virtualproperty.my` (not `pnb.` or `tours.`).
-
-### Step 6. Report
-
-Reply to the owner with: date and time published, the GitHub run used (link), the Monitor result (all OK, or which lines failed), and which Search Console actions you took.
+3. If the release changed page text, in Search Console: **URL Inspection** → the changed page's URL → **Request indexing**. If it added or removed pages, also check **Sitemaps** shows `https://virtualproperty.my/sitemap.xml` as Success.
+4. Report to the owner: when it went live, the run link, and the check result.
 
 ---
 
@@ -89,10 +95,10 @@ Open https://github.com/nagakrishnan-beep/virtualproperty-my/actions/workflows/m
 | FAIL line | Likely cause | Fix |
 |---|---|---|
 | `/` or several pages not 200 | Site down or Hostinger issue | Check Hostinger status, report to owner |
-| `/llms.txt` or `/pricing.md` not 200, or "homepage copy is old" | Latest release not uploaded | Do Part A |
-| 410 checks return 200 or 404 | `.htaccess` missing or old | Part A, Step 3.4 |
+| `/llms.txt` or `/pricing.md` not 200, or "homepage copy is old" | Latest release not uploaded | Check the latest Deploy run (Part A2) |
+| 410 checks return 200 or 404 | `.htaccess` missing or old | Check the latest Deploy run (Part A2); if it was green, **Ask first** and see A3.2 step 4 |
 | `/360tour/royallexis/` not 200 | Tour folder deleted | Restore from backup, report |
-| `custom 404 not working` | `404.html` or `.htaccess` missing | Part A, Step 3 |
+| `custom 404 not working` | `404.html` or `.htaccess` missing | Check the latest Deploy run (Part A2) |
 
 ### B2. Search Console
 
@@ -117,7 +123,7 @@ Action needed from owner: <none / list>
 
 ## What not to touch
 
-- Don't change GitHub secrets, workflow files or `.htaccess` content; report instead.
+- Don't change GitHub secrets, variables (including `AUTO_DEPLOY`), workflow files or `.htaccess` content; report instead.
 - Don't merge pull requests unless the owner asks.
 - Don't remove URLs with Search Console's **Removals** tool unless the owner asks.
 - Don't work on `studio.virtualproperty.my`.
