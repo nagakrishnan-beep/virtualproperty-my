@@ -13,10 +13,17 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           sparse-checkout: scripts
+      # Hostinger's firewall sometimes returns 403 to GitHub's servers for a
+      # few minutes. Retry once after 3 minutes so a brief block doesn't
+      # send a false alarm; a real outage still fails both attempts.
       - name: Check virtualproperty.my
-        run: bash scripts/check-live.sh
+        run: |
+          bash scripts/check-live.sh && exit 0
+          echo "::warning::First check failed; retrying in 3 minutes in case Hostinger was briefly blocking GitHub."
+          sleep 180
+          bash scripts/check-live.sh

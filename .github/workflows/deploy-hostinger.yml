@@ -36,7 +36,7 @@ jobs:
         working-directory: frontend
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: actions/setup-node@v4
         with:
@@ -141,7 +141,7 @@ jobs:
             exit 1
           }
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           sparse-checkout: scripts
           path: repo
@@ -149,4 +149,7 @@ jobs:
       - name: Check the live site
         run: |
           sleep 20
+          bash repo/scripts/check-live.sh && exit 0
+          echo "::warning::First check failed; retrying in 3 minutes in case Hostinger was briefly blocking GitHub."
+          sleep 180
           bash repo/scripts/check-live.sh
